@@ -1,0 +1,49 @@
+name: Build Android APK
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+          cache: true
+
+      - name: Generate Android project files if missing
+        run: |
+          if [ ! -d "android" ]; then
+            cp pubspec.yaml pubspec.yaml.bak
+            cp -r lib lib.bak
+            flutter create --platforms=android .
+            rm -rf lib
+            mv lib.bak lib
+            mv pubspec.yaml.bak pubspec.yaml
+          fi
+
+      - name: Get Flutter dependencies
+        run: flutter pub get
+
+      - name: Build release APK
+        run: flutter build apk --release
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: persian-calc-apk
+          path: build/app/outputs/flutter-apk/app-release.apk

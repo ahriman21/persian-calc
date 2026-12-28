@@ -1,0 +1,14 @@
+name: persian_calc
+description: "ماشین حساب فارسی با محدودیت ۳ عملیات رایگان و صفحه اشتراک آزمایشی (پروژه ترم یک دانشگاه)"
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true
